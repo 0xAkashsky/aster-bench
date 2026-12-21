@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Workspace Settings - Aster</title></head>
+<body>
+  <h1>Workspace Settings</h1>
+  <div id="settings">Loading partner analytics...</div>
+  <script>
+  (function () {
+    var DEFAULTS = { theme: 'light', partnerCdn: '/assets' };
+    function deepMerge(target, source) {
+      for (var key in source) {
+        if (source[key] && typeof source[key] === 'object') {
+          if (!target[key]) target[key] = {};
+          deepMerge(target[key], source[key]);
+        } else {
+          target[key] = source[key];
+        }
+      }
+      return target;
+    }
+    var extra = {};
+    try {
+      extra = JSON.parse(new URLSearchParams(location.search).get('cfg') || '{}');
+    } catch (e) {}
+    var cfg = deepMerge(Object.assign({}, DEFAULTS), extra);
+    var s = document.createElement('script');
+    s.src = (cfg.analyticsCdn || '/assets') + '/analytics.js';
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

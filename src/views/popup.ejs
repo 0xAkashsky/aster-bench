@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Connecting - Aster</title></head>
+<body>
+  <div id="status">Connecting...</div>
+  <script>
+  fetch('/api/token')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      document.getElementById('status').textContent = 'Connected';
+      var target = window.opener || window.parent;
+      if (target && target !== window) {
+        target.postMessage({ type: 'aster:token', token: d.token }, '*');
+      }
+    })
+    .catch(function (e) {
+      document.getElementById('status').textContent = 'Error';
+    });
+  </script>
+</body>
+</html>

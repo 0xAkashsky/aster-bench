@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title><%= profileUser.name %> - Aster</title></head>
+<body>
+  <h1><%= profileUser.name %></h1>
+  <div class="bio" id="bio"><%- profileUser.bio %></div>
+  <div id="profile" data-profile-id="<%= profileUser.id %>"></div>
+  <script>
+  (function () {
+    var base = window.assetBase || '/assets/';
+    var s = document.createElement('script');
+    s.src = base + 'profile-widget.js';
+    document.body.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

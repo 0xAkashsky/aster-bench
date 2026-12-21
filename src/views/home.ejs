@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Aster - Workspace Platform</title></head>
+<body>
+  <h1>Aster</h1>
+  <p>Collaborative notes, templates, and workspace analytics.</p>
+  <% if (user) { %>
+    <p>Signed in as <%= user.email %> (<%= user.role %>)</p>
+  <% } else { %>
+    <p>Not signed in.</p>
+  <% } %>
+  <ul>
+    <li><a href="/templates">Template Preview</a></li>
+    <li><a href="/workspace/settings">Workspace Settings</a></li>
+    <li><a href="/u/2">Profile</a></li>
+    <li><a href="/embed/hello">Embedded Widget</a></li>
+  </ul>
+</body>
+</html>
